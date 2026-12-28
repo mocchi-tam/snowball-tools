@@ -19,3 +19,6 @@
 配列に文字列id、正の整数yen、0以上の整数stockを指定。前後の空白を除いてIDを比較します。実データの代わりに架空の値を使ってください。 [オフライン版 ZIP](https://github.com/mocchi-tam/snowball-tools/releases/download/v1.0/catalog.zip)
 
 AIを利用して制作。個人利用・業務利用可。再配布・転売不可。改善希望はIssuesへ。投稿は公開されるため個人情報や商品データは記載しないでください。
+
+
+[無料見本5件｜TRPG、家電ガイド、ペット、婚礼、AI返品テスト](https://mocchi-tam.github.io/snowball-tools/trial.html)

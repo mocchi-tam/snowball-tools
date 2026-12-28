@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+<title>花便り｜結婚式の写真共有カード</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf0ea;color:#173f37;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:45px;padding:38px 24px}
+h1{font:500 30px Georgia,serif;letter-spacing:.08em;margin:0}
+.sub{font:12px Georgia;letter-spacing:.24em;color:#83632f}
+label{display:block;margin:13px 0 0;font-weight:600}
+input,select,button{font:inherit;accent-color:#235d4d}
+input:not([type=checkbox]),select{display:block;width:100%;border:1px solid #becbc2;border-radius:6px;color:inherit;background:#fff;padding:8px}
+small{display:block;font-size:13px;color:#465e52;margin-top:5px}
+button{padding:12px 16px;background:#194e41;color:white;border:0;border-radius:6px;display:block;width:100%;margin-top:17px;cursor:pointer}
+button:disabled{opacity:.42;cursor:not-allowed}
+section{min-width:0}
+aside{position:sticky;top:24px;align-self:start;min-width:0;text-align:center}
+.sheet{width:min(100%,440px);margin:auto;container-type:inline-size}
+article{position:relative;isolation:isolate;background:#fffdf7;color:#193f36;aspect-ratio:9/13;overflow:hidden;box-shadow:0 15px 45px #14302d20;text-align:center;font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+article:not(:first-child){display:none}
+article:before{content:"";position:absolute;inset:4%;border:1px solid #b49760;z-index:-1}
+.sprig{position:absolute;left:1%;top:1.5%;width:32%;height:auto;z-index:-1}
+.tail{transform:rotate(180deg);left:auto;top:auto;right:1%;bottom:1.5%}
+.eyebrow{margin-top:12%;font:3cqw Georgia;letter-spacing:.18em;color:#826335}
+.title{font:italic 10cqw Georgia;letter-spacing:-.04em;margin:2% 0 0}
+.names{font:4.5cqw/1.3 Georgia,serif;white-space:nowrap;margin:1.5% auto 4%}
+.note{font-size:3.6cqw;line-height:1.8;letter-spacing:.08em}
+.qr{width:44%;aspect-ratio:1;margin:4% auto 3%;background:white;display:grid;place-items:center;font:3.2cqw system-ui;color:#756748;outline:1px solid #d7c69f}
+.qr>*{grid-area:1/1}.qr img{width:100%;height:auto;padding:8%;image-rendering:pixelated}
+.place{font:600 3.7cqw/1.5 system-ui;margin-top:1%}
+.info{font:3.4cqw/1.65 system-ui}
+.end{font:italic 5.2cqw Georgia;color:#946e34;margin-top:3.2%}
+#msg{font-size:14px;color:#74451e}
+@media(max-width:780px){main{grid-template-columns:1fr;gap:24px;padding:20px}aside{position:static}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:white}main,aside{display:block;position:static;padding:0;margin:0;max-width:none}
+ section,aside>p{display:none}
+ .sheet{width:180mm;margin:18mm auto 0;display:grid;grid-template-columns:90mm 90mm;grid-template-rows:130mm 130mm;container-type:normal}
+ article,article:not(:first-child){display:block;box-shadow:none;outline:.15mm dashed #c1bdae;container-type:inline-size;width:90mm;height:130mm}
+ body:not(.ready) .sheet{display:none}body:not(.ready):before{content:"印刷前に共有先とQR画像をご確認ください。"}
+}
+</style>
+<main>
+<section>
+<div class="sub">WEDDING STATIONERY　/　01</div>
+<h1>花便り</h1>
+<p>ゲストの写真を集める卓上カード。共有先はご自身で用意し、そちらで受付期限と閲覧権限を設定してください。このページは通信も入力内容の保存もしません。</p>
+<label>おふたりのお名前<input id="names" value="Hana &amp; Haru" maxlength="18" autocomplete="off"></label>
+<label>共有先の表示名<input id="place" placeholder="例　ふたりの写真アルバム" maxlength="18" autocomplete="off"></label>
+<label>写真を見られる人<select id="access"><option value="">選択してください</option><option>新郎新婦のみ</option><option>招待された方のみ</option><option>リンクを知る全員</option><option>一般公開</option></select></label>
+<label>写真の受付期限<input id="until" type="date" required></label>
+<label>主催者が用意したQR画像<input id="file" type="file" accept="image/png"></label>
+<small>正方形のPNG、128〜4096px、5MBまで。余白付きの黒地ではない鮮明な画像を推奨します。QRの内容は自動判定しません。</small>
+<p id="msg" role="status">画像を選ぶと見本に反映されます。</p>
+<label><input type="checkbox" id="checked"> 見本のQRを別端末で読み取り、送信先、閲覧範囲、受付期限を確認しました。</label>
+<button id="print" disabled>A4に4枚印刷する</button>
+<small>用紙はA4縦、倍率100%、ヘッダーとフッターなし。点線に沿って切り分け、配布前に試し刷りでも読み取りをご確認ください。</small>
+</section>
+<aside>
+<div class="sheet">
+<article>
+<svg class="sprig" viewBox="0 0 130 135" aria-hidden="true">
+<g stroke="#668373" stroke-width="1.6" fill="none"><path d="M12 129Q19 29 119 10M19 92Q38 63 70 60M47 43Q43 26 52 12"/></g>
+<g fill="#537768"><path d="M14 112Q-2 93 10 76Q20 90 14 112M29 68Q18 40 28 31Q40 49 29 68M66 29Q78 7 96 7Q84 25 66 29M44 68Q58 47 78 57Q64 68 44 68"/></g>
+<g fill="#9baa83"><path d="M16 106Q27 81 42 88Q33 104 16 106M52 40Q69 32 88 42Q70 53 52 40M46 31Q36 12 57 3Q57 19 46 31"/></g>
+<g fill="#c69a50"><circle cx="25" cy="76" r="4"/><circle cx="37" cy="78" r="3"/><circle cx="100" cy="17" r="4"/><circle cx="114" cy="9" r="3"/></g>
+</svg>
+<div class="eyebrow">OUR WEDDING</div>
+<div class="title">Share the joy</div>
+<div class="names"></div>
+<div class="note">今日のひとこまを、ふたりへ。<br>こちらから写真をお送りください。</div>
+<div class="qr"><span>QR画像を選択</span><img hidden alt="写真の送信先"></div>
+<div class="place"></div><div class="info">閲覧範囲　<span class="access"></span><br>受付期限　<span class="until"></span></div>
+<div class="end">Thank you</div>
+</article>
+</div>
+<p>仕上がり見本　90 × 130 mm</p>
+</aside>
+</main>
+<script>
+const get=id=>document.getElementById(id), card=document.querySelector('article');
+const sprig=card.querySelector('svg').cloneNode(true);sprig.classList.add('tail');card.append(sprig);
+for(let i=0;i<3;i++)card.parentElement.append(card.cloneNode(true));
+let url='',version=0;
+function render(){
+ const data={names:get('names').value.trim(),place:get('place').value.trim(),access:get('access').value,until:get('until').value.replaceAll('-','.')};
+ for(const k in data)document.querySelectorAll('.'+k).forEach(el=>el.textContent=data[k]||'未設定');
+ const valid=!!url&&Object.values(data).every(Boolean)&&get('checked').checked&&get('until').checkValidity();
+ document.body.classList.toggle('ready',valid);get('print').disabled=!valid;
+}
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());get('until').min=today.toISOString().slice(0,10);
+function reset(){get('checked').checked=false;render()}
+for(const id of ['names','place','access','until'])get(id).oninput=reset;
+get('checked').onchange=render;
+function show(){
+ document.querySelectorAll('.qr img').forEach(el=>{el.hidden=!url;el.previousElementSibling.hidden=!!url;if(url)el.src=url;else el.removeAttribute('src')});
+ reset();
+}
+get('file').onchange=async e=>{
+ const id=++version,file=e.target.files[0];
+ if(url)URL.revokeObjectURL(url);url='';show();
+ get('msg').textContent='画像を確認しています';
+ let next='';
+ try{
+  if(!file||file.type!=='image/png'||file.size>5242880)throw Error();
+  const h=new DataView(await file.slice(0,24).arrayBuffer());
+  if(h.getUint32(0)!==0x89504e47||h.getUint32(4)!==0x0d0a1a0a||h.getUint32(16)!==h.getUint32(20)||h.getUint32(16)<128||h.getUint32(16)>4096)throw Error();
+  next=URL.createObjectURL(file);const image=new Image();image.src=next;await image.decode();
+  if(id!==version)return;
+  if(image.naturalWidth!==image.naturalHeight)throw Error();
+  url=next;next='';show();get('msg').textContent='画像を読み込みました。見本のQRを読み取ってください。';
+ }catch{if(id===version)get('msg').textContent='指定サイズの正方形PNGを選択してください。'}
+ finally{if(next)URL.revokeObjectURL(next)}
+};
+get('print').onclick=()=>{render();if(!get('print').disabled)window.print()};
+reset();
+</script>
+</html>
