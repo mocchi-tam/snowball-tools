@@ -1,0 +1,13 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>棚に何個入る？ 幅10cmファイルボックス</title>
+<style>
+body{margin:5% auto;width:92%;max-width:680px;background:#f7f5ee;color:#183b35;font:16px/1.65 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:18px}section{background:white;padding:6%;border-radius:18px;border-top:5px solid #188275}section:nth-child(even){border-color:#e38754}small{letter-spacing:2px;font-weight:bold}h2{margin:.35em 0}input,textarea{font:inherit;background:#eff3ef;border:0;padding:6px;width:72px}textarea{width:94%;height:85px}output{display:block;font-weight:bold;margin:16px 0;color:#04665c}a,button{color:#99512e;font:inherit}button{background:#fff3da;border:0;padding:8px 16px;cursor:pointer}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:4px}article{padding:8px;border:1px dashed #8b9793;text-align:center;overflow-wrap:anywhere}article b{display:block;font-size:11px;letter-spacing:3px;color:#18776b}@media print{body,main,section{display:block!important;padding:0;margin:0;border:none;background:white}body>header,section:not(#labels),#labels>:not(#sheet){display:none!important}article{padding:12mm 0;font-size:18pt}}
+</style><header><small>SNOWBALL　 /　 FREE TOOLS</small><h1>棚に何個入る？ 幅10cmファイルボックス</h1><p>棚板の内側を測ってください。幅60cmなら余裕込みで5個、61cmなら6個です。</p></header><main><section><small>01　 STORAGE</small><h2>棚に何個入る？</h2>無印良品の幅10 × 奥行32 × 高さ24cmのファイルボックス。棚の内寸をcmで入力してください。<p>幅 <input id=w value=61> 奥行 <input id=d value=33> 高さ <input id=h value=26></p>各方向に合計1cmの余裕を確保。正面向き一段の概算です。<output id=fit></output><a id=link href="https://www.muji.com/jp/ja/store/cmdty/detail/4550583904364">メーカーで寸法を再確認</a></section></main><header><p>端末内で計算・保存なし。AIを利用して制作。ご自身の仕事や家庭で無料で利用できます。再配布・転売はご遠慮ください。</p><a href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=shelf%20">改善希望を送る（GitHubで公開・個人情報は書かないでください）</a></header><script>const el=x=>document.getElementById(x)
+function fit(w,d,h){return d>=33&&h>=25?Math.max(0,Math.floor((w-1)/10)):0}
+function update(){
+let [w,d,h]=['w','d','h'].map(x=>el(x).value.trim())
+let valid=[w,d,h].every(x=>/^\d+(\.\d+)?$/.test(x)&&+x>0&&+x<=10000)
+let n=valid?fit(+w,+d,+h):0
+el('fit').textContent=!valid?'内寸を確認してください':n?n+'個まで':'余裕を確保できません'
+el('link').hidden=!n
+}
+document.oninput=update;update()</script></html>
