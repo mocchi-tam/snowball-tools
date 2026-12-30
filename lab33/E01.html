@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>まとめ買いの値引き計算</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;padding:0 18px 48px;background:#f7f7f5;color:#1d2635;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;font-variant-numeric:tabular-nums}header,.row,label,summary{display:flex;align-items:center;justify-content:space-between;gap:6px}header{height:70px}h1,h2{font-size:17px;margin:0;letter-spacing:.02em}h1{display:flex;align-items:center;gap:9px}h2{font-size:15px}button{border:none;background:none;color:#164fc5;font:inherit;cursor:pointer;min-height:44px;padding:0 3px;font-weight:600}button:disabled{opacity:.45;cursor:auto}button:hover:enabled{background:#dbe5fc}section{background:#182d50;color:white;padding:16px 19px 25px;border-radius:13px 13px 0 0;position:relative}section:after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:radial-gradient(circle at 50% 100%,#f7f7f5 4px,transparent 4.5px) 0 0 / 12px 6px}.row{min-height:36px;flex-wrap:wrap}.row b{margin-left:auto;font:600 17px/1.25 Arial,sans-serif;font-variant-numeric:tabular-nums}section .row{font-weight:600}#profit{font-size:38px;letter-spacing:-.025em}#cap{font-size:24px}b small{font:600 14px sans-serif;margin-left:4px}#note{color:#a6d6ff;font-size:13px;text-align:right;padding-bottom:13px;border-bottom:1px dashed #8391a5;margin-bottom:9px}section.bad #note{color:#ffc494}article{margin-top:20px}label{display:block;font-weight:500;font-size:13px}span{margin-top:5px;display:flex;gap:6px;align-items:center;padding:0 11px 0 7px;border:1px solid #acb5c3;border-radius:8px;background:white;color:#49576c}input{background:none;outline:none;color:#162944;width:100%;min-width:0;font:500 19px/44px Arial,sans-serif;border:0;text-align:right;padding:0;height:44px}span:focus-within{outline:3px solid #2858ce}span:has([aria-invalid]){border:2px solid #b62e17}em{display:block;color:#aa2d18;font-style:normal}#steps{display:grid;grid-template-columns:48px 1fr 48px;gap:7px;margin-top:5px}#steps span{margin:0;border-color:#3261ca}#steps input{font-size:25px;font-weight:bold}#steps button{font-size:24px;background:#e5ebfc;border-radius:8px}#steps button:hover:enabled{background:#cedbfa}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px;margin-top:10px}.rule{border-top:1px solid #ccd1da;padding-top:17px;margin-top:20px}aside,footer{font-size:13px;color:#576278}#receipt{background:white;padding:17px;border-radius:8px}#receipt h2{margin-bottom:10px}#receipt .row:nth-child(3),#receipt .row:nth-child(8){border-top:1px dashed #abb4c1;font-weight:bold}#receipt .row:nth-child(8){color:#1449ae}#receipt b{font-size:16px}a{color:#164fc5}details{margin-top:15px}summary{display:list-item;cursor:pointer;font-weight:bold}footer{margin-top:24px} @media(min-width:760px){main{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}#costs{grid-column:2;grid-row:1/3;margin:0;border:0;padding:0}header{height:88px}h1{font-size:22px}}@media(max-width:345px){body{padding-inline:10px}h1{font-size:15px}section{padding-inline:11px}.grid{gap:10px}}
+#warning{overflow-wrap:anywhere}#warning.edited{background:#e4f4ef!important;color:#125140!important}#warning.invalid{background:#ffeae6!important;color:#932715!important}.row b{overflow-wrap:anywhere;max-width:100%}#verify{margin:14px 0 6px;width:100%;background:#174598;color:white;padding:8px;border-radius:8px}#verify:disabled{background:#e2e7f0;color:#394660;opacity:1}#intro{border-top:2px solid #182d50;margin-bottom:18px;padding-top:12px}
+#intro strong{color:#174598;font-size:14px}
+#intro p{margin:4px 0;font-size:15px}
+#intro h2{font-size:clamp(18px,3vw,24px);letter-spacing:.02em;margin:4px 0}
+#reset{white-space:nowrap}
+@media(max-width:370px){h1{font-size:14px;gap:4px}#reset{font-size:12px}h1 svg{width:18px}}
+</style>
+<header><h1><svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path fill="#2054c2" d="M1 1h22v26l-4-3-4 3-3-3-4 3-4-3-3 3z"/><path stroke="white" stroke-width="2" d="M5 7h14M5 12h14M12 18h7"/></svg>まとめ買いの値引き計算</h1><button id=reset>見本に戻す</button></header>
+<div id="intro"><strong>無料見本　／　架空例</strong>
+<h2>「2個まとめて、いくらまで値引きできますか？」</h2>
+<p>単価1,200円の商品を2個販売し、手取りを900円残す例です。まず「上限額を入力」を押すと、値引き額と手取りの変化を試せます。</p>
+<p>返信案を作るには、ご自身の販売条件に変更し、全項目を確認してから確認ボタンを押してください。</p></div>
+<noscript>計算にはJavaScriptを有効にしてください。</noscript>
+<main><div><div id="warning" style="font-size:15px;line-height:1.6;background:#fff3d9;color:#68410a;padding:10px 13px;border-radius:8px;margin-bottom:10px"><strong id="state"></strong><div id="terms"></div></div><section aria-live=polite aria-atomic=true><div class=row>手取り<b id=profit></b></div><div id=note></div><div class=row><div id=caplabel>値引き上限</div><b id=cap></b></div></section>
+<div class=row><label for=x>注文全体の値引き額</label><button id=apply>上限額を入力</button></div>
+<div id=steps><button id=less aria-label="値引きを50円減らす">−</button><span><input id=x value=100 inputmode=numeric>円</span><button id=more aria-label="値引きを50円増やす">＋</button></div><em id=errx></em>
+<div class=row><aside>± 50円ずつ調整</aside><strong id=total></strong></div>
+<div id="replyBox" style="margin:16px 0;border-left:3px solid #2858ce;padding-left:12px">
+<h2 id="decision"></h2><p id="reply" style="margin:6px 0;font-size:16px;overflow-wrap:anywhere"></p>
+<button id="selectReply">返信文を選択</button><aside>選択後にコピーできます。自動送信はしません。</aside></div></div>
+<article class=rule id=costs><div class=row><h2>販売条件</h2></div><div id=fields class=grid></div>
+<button type="button" id="verify" disabled>実際の販売条件を確認して返信案を表示</button>
+<aside>見本の販売条件では返信できません。値引き額だけなら再確認は不要です。販売条件を変えると返信案は消えます。</aside><details><summary>計算の前提</summary>同一商品のまとめ売り用です。目標には作業報酬を含めてください。値引き後の売価に手数料率を掛けて1円未満を切り上げ、固定手数料を加算します。出品者負担ポイントは手数料計算後に定額で差し引きます。固定手数料との二重計上に注意してください。購入者負担送料なし、税・その他固定費・人件費を引く前の概算です。金額は7桁まで、手数料率は小数第2位まで入力できます。</details></article>
+<article id=receipt><h2>注文の明細</h2><div id=lines></div></article></main>
+<footer class=rule>無料見本はこの端末内で計算します。入力内容の保存・送信はありません。<br>販売条件の保存機能付き版は未発売です（仮価格 300円）。</footer>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>(n===0?0:n).toLocaleString('ja-JP'),yen=n=>fmt(n)+'円'
+for(let [id,title,v,u='円'] of [['p','販売単価',1200],['q','数量',2,'個'],['c','原価（1個）',400],['s','送料・梱包費（合計）',250],['f','手数料率',10,'%'],['k','固定手数料（合計）',0],['pt','出品者負担ポイント（合計）',0],['t','目標の手取り（合計）',900]])el('fields').insertAdjacentHTML('beforeend','<div><label for="'+id+'">'+title+'</label><span><input id="'+id+'" inputmode="'+(id==='f'?'decimal':'numeric')+'" value="'+v+'">'+u+'</span><em id="err'+id+'"></em></div>')
+el('selectReply').onclick=()=>{
+const selection=window.getSelection(),range=document.createRange()
+range.selectNodeContents(el('reply'));selection.removeAllRanges();selection.addRange(range)
+}
+let approved=null
+el('verify').onclick=()=>update(true)
+function update(request=false){
+el('selectReply').disabled=true
+el('verify').disabled=true
+el('verify').textContent='実際の販売条件を確認して返信案を表示'
+el('replyBox').hidden=true
+el('reply').textContent=el('decision').textContent=''
+for(let e of document.querySelectorAll('input')){e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby');el('err'+e.id).textContent=''}
+const val=id=>el(id).value.normalize('NFKC').trim(),ids=['p','q','c','s','x','t','k','pt'],a=ids.map(val),[p,q,c,s,x,t,k,pt]=a.map(Number),r=val('f'),panel=document.querySelector('section')
+function fail(id,msg){approved=null;
+el('warning').className='invalid'
+el('state').textContent='入力を確認してください'
+el('terms').textContent='計算を停止しています。'
+el('caplabel').textContent='値引き上限'
+let e=el(id);e.setAttribute('aria-invalid','true');e.setAttribute('aria-describedby','err'+id);el('err'+id).textContent=msg;panel.className='bad';el('note').textContent=e.labels[0].textContent+'を確認してください';el('profit').textContent=el('cap').textContent='—';el('lines').textContent=el('total').textContent='';el('apply').disabled=el('less').disabled=el('more').disabled=true}
+let i=a.findIndex(v=>!/^\d{1,7}$/.test(v))
+if(i>=0)return fail(ids[i],'0以上の7桁以内の整数を入力してください。')
+if(q<1||q>9999)return fail('q','1〜9999個を指定してください。')
+if(!/^\d{1,2}(?:\.\d{1,2})?$/.test(r))return fail('f','0〜99.99で入力してください。')
+if(x>p*q)return fail('x',yen(p*q)+'以下にしてください。')
+let f=BigInt(Math.round(Number(r)*100)),gross=BigInt(p*q),sale=gross-BigInt(x),fee=(sale*f+9999n)/10000n+BigInt(k),cost=BigInt(c*q+s+pt),margin=sale-fee-cost,target=BigInt(t),min=((cost+BigInt(k)+target)*10000n+9999n-f)/(10000n-f),limit=gross-min
+const conditions=[...ids.filter(id=>id!=='x'),'f']
+const key=JSON.stringify(conditions.map(id=>Number(val(id))))
+const example=conditions.every(id=>Number(val(id))===Number(el(id).defaultValue))
+if(example||approved!==key)approved=null
+if(request===true&&!example)approved=key
+const ready=approved===key
+el('verify').disabled=example||ready
+if(ready)el('verify').textContent='販売条件を確認済み'
+el('warning').className=ready?'edited':''
+el('state').textContent=example?'入力例｜試算のみ。返信案は表示されません':ready?'確認済み｜同じ商品の値引き交渉':'未確認｜試算のみ。販売条件を確認してください'
+el('terms').textContent='注文全体（'+fmt(q)+'個）・値引き後の売価 '+yen(sale)+' に手数料 '+Number(r)+'%＋固定 '+yen(k)+'。出品者負担ポイント '+yen(pt)+' を差し引きます。'
+if(ready){
+el("selectReply").disabled=false
+el('replyBox').hidden=false
+const ok=margin>=target
+el('decision').textContent=ok?'返信案｜希望額で受付':limit<0n?'返信案｜値引きを辞退':'返信案｜金額を再提示'
+el('reply').textContent='お問い合わせありがとうございます。'+(limit<0n?'申し訳ありませんが、今回はお取引を見送らせてください。':(ok?'':'ご希望の金額は難しいのですが、')+fmt(q)+'個まとめて合計'+yen(ok?sale:min)+'でいかがでしょうか。')
+}
+function result(id,n){let b=el(id);b.innerHTML=fmt(n)+'<small>円</small>';b.style.fontSize=fmt(n).length>15?'14px':fmt(n).length>10?'18px':fmt(n).length>7?'23px':''}
+panel.className=ready&&margin<target?'bad':''
+result('profit',margin);result('cap',limit<0?-limit:limit)
+el('caplabel').textContent=limit<0?'必要な値上げ額':'値引き上限'
+el('note').textContent=!ready?'試算のみ・商談の判定は未確定':margin===target?'目標どおり':margin>target?'目標より '+yen(margin-target)+' 多く残ります':'目標まであと '+yen(target-margin)
+el('total').textContent='売価　'+yen(sale)
+el('apply').disabled=limit<0||limit>9999999n;el('less').disabled=x===0;el('more').disabled=x>=Math.min(9999999,p*q)
+function set(v){el('x').value=v;update()}
+el('apply').onclick=()=>set(limit);el('less').onclick=()=>set(Math.max(0,x-50));el('more').onclick=()=>set(Math.min(x+50,p*q,9999999))
+el('lines').innerHTML=[['小計（'+fmt(q)+'個）',gross],['値引き',-x],['売価',sale],['手数料',-fee],['原価',-c*q],['送料・梱包費',-s],['出品者負担ポイント',-pt],['手取り',margin],['目標に必要な売価',min]].map(([title,n])=>'<div class=row>'+title+'<b>'+yen(n)+'</b></div>').join('')
+}
+document.oninput=()=>update()
+window.addEventListener('pageshow',()=>{approved=null;update()})
+el('reset').onclick=()=>{document.querySelectorAll('input').forEach(e=>e.value=e.defaultValue);update()};update()
+</script><style>
+ #sb33{clear:both;display:block;position:relative;grid-column:1/-1;box-sizing:border-box;margin:42px auto 12px;max-width:760px;padding:22px 18px;background:#f6f5ef;color:#202b30;border-top:1px solid #78858a;text-align:left;font:15px/1.7 system-ui;letter-spacing:normal}
+ #sb33 a{display:inline-block;color:#0d5161;text-decoration:underline;text-underline-offset:4px;margin:6px 18px 6px 0;padding:5px 0;font-weight:600}#sb33 strong{color:#202b30;font:700 17px/1.65 system-ui}@media print{#sb33{display:none!important}}
+ </style><div id="sb33"><a href="./">← 6つの無料見本</a><br><strong>もし「条件保存付き値引き計算 300円」があったら？</strong><br>未発売の仮価格です。注文や課金はありません。回答は任意です。リンク先でGitHubにログインし、Issueを作成するとアカウント名と回答が公開されます。個人情報は書かないでください。<br><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-E01-buy%5D+%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B&amp;body=%E6%9D%A1%E4%BB%B6%E4%BF%9D%E5%AD%98%E4%BB%98%E3%81%8D%E5%80%A4%E5%BC%95%E3%81%8D%E8%A8%88%E7%AE%97+300%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">この価格で購入を検討する ↗</a><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-E01-free%5D+%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86&amp;body=%E6%9D%A1%E4%BB%B6%E4%BF%9D%E5%AD%98%E4%BB%98%E3%81%8D%E5%80%A4%E5%BC%95%E3%81%8D%E8%A8%88%E7%AE%97+300%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">無料で十分 ↗</a></div></html>

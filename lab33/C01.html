@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+<title>花便り｜結婚式の写真共有カード</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#382f2a;background:#fffcf6;font:14px/1.6 system-ui,sans-serif;--serif:'Hiragino Mincho ProN','Yu Mincho',serif}
+main{display:grid;grid-template-columns:55% 45%;min-height:100vh}
+aside{position:sticky;top:0;align-self:start;display:grid;place-content:center;min-height:100vh;background:repeating-linear-gradient(37deg,#71482106 0 1px,transparent 1px 4px),linear-gradient(135deg,#f3e8d9,#ded0bb);isolation:isolate;text-align:center}
+.sheet{position:relative;width:min(34vw,50vh,460px)}
+.sheet:before,.sheet:after{content:'';position:absolute;inset:18% -11% 13%;background:linear-gradient(143deg,#913428 49.8%,transparent 50%),linear-gradient(217deg,#9c392e 49.9%,#782b22 50%);transform:rotate(-14deg);box-shadow:0 12px 19px #44241444;z-index:-1}
+.sheet:after{background:#ecdebf;inset:4% -1% 0 2%;transform:rotate(7deg);box-shadow:0 6px 8px #44241422}
+aside p{margin:42px 0 0;letter-spacing:.1em;font:14px var(--serif)}
+article{background:#fffef8;aspect-ratio:9/13;box-shadow:1px 4px 6px #43271622,3px 14px 36px #4e281c38;container-type:inline-size;font-family:var(--serif);overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article:not(:first-child){display:none}article svg{display:block;width:100%}
+.names{font-size:5cqw;color:#882b20;line-height:1.3;letter-spacing:.12em;color:#882b20;white-space:nowrap}
+.names.long{font-size:4cqw;letter-spacing:0}
+.title{font-size:7cqw;letter-spacing:.14em;line-height:1.35;margin:2% auto 1%}
+.note{font-size:3.8cqw;line-height:1.55;letter-spacing:.05em}
+.qr{grid-template:100% / 100%;width:44%;aspect-ratio:1;margin:2% auto;background:white;display:grid;place-items:center;font:3cqw system-ui;color:#735f4c;outline:1px solid #d6bd90}
+.qr>*{grid-area:1/1}.qr img{min-width:0;min-height:0;height:100%;width:100%;padding:8%;image-rendering:pixelated}
+.qr b{display:block;font:6cqw var(--serif);color:#ac4232;margin-bottom:2cqw}
+.place{font:600 3.9cqw/1.5 system-ui}
+.info{font:3.5cqw/1.65 system-ui;margin-top:1%}
+.privacy{font:3.1cqw/1.4 system-ui;color:#6d5548;margin-top:2%}
+section{width:min(100%,526px);padding:38px 42px;margin:auto;min-width:0}
+h1{font:500 31px var(--serif);letter-spacing:.08em;margin:0}
+h1 span{font-size:15px;letter-spacing:.06em;margin-left:16px;color:#983025}
+section p{color:#69594b;margin:12px 0 22px}label{display:block;margin-top:16px;font-weight:600}
+input,select,button{font:inherit;accent-color:#972e24;min-width:0}
+input:not([type=checkbox]),select{display:block;width:100%;font-weight:400;border:1px solid #cfc3b4;border-radius:3px;color:inherit;background:white;padding:8px;margin-top:5px;height:43px}
+input[type=file]::file-selector-button{background:#f4e8d9;color:#63392b;border:none;padding:4px 10px;margin-right:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row label{min-width:0}
+small{display:block;font-size:12px;color:#675748;margin-top:7px}
+#msg{overflow-wrap:anywhere;color:#952f25;font-size:13px;margin:10px 0}
+.check{font-size:13px;display:flex;align-items:flex-start;gap:7px;font-weight:400;border-top:1px solid #dfcebe;padding-top:14px}
+button{padding:13px;background:#992f24;color:white;border:none;border-radius:3px;width:100%;margin-top:16px;cursor:pointer;font-weight:600}
+button:disabled{background:#806e63;cursor:not-allowed}
+@media screen and (max-width:900px){main{display:block}aside{position:static;min-height:0;padding:40px 0 25px}.sheet{width:min(63vw,385px)}aside p{margin-top:28px;font-size:12px}section{padding:30px 20px}h1 span{display:block;margin:6px 0}}
+@media screen and (max-width:410px){.row{display:block}}
+@page{size:A4 portrait;margin:0}
+#summary{font-size:14px;line-height:1.8;letter-spacing:0}#caption{margin-top:6px}
+@media print{
+ body,aside{background:white;min-height:0}main,aside{min-height:0;display:block;position:static;padding:0;margin:0;max-width:none}
+ .sheet:before,.sheet:after,section,aside>p{display:none}
+ .sheet{position:absolute;top:18mm;left:15mm;width:180mm;margin:0;display:grid;grid-template-columns:90mm 90mm;grid-template-rows:130mm 130mm;container-type:normal}
+ article,article:not(:first-child){display:block;box-shadow:none;outline:.15mm dashed #c1bdae;container-type:inline-size;width:90mm;height:130mm}
+ body:not(.ready) .sheet{display:none}body:not(.ready):before{content:"印刷前に共有先とQR画像をご確認ください。"}
+}
+header{text-align:center;padding:14px 10px;color:#692c23;background:#fff7ea}
+header button{width:auto;display:inline-block;margin:8px auto 0;padding:10px 24px}
+@media print{header{display:none}}
+</style>
+<body><header><strong>花便り　無料見本</strong>　架空例で試せます<br>印刷調整版は未発売です（仮価格 300円）<br><button id="demo">架空例を入れてみる</button></header><main><aside><div class="sheet"><article><svg viewBox="0 0 400 125" aria-hidden="true"><path d="M-20 16 C115 -12 190 144 425 24" fill="none" stroke="#b69254" stroke-width="1.1"/><path d="M-20 21 C115 -12 190 146 425 29" fill="none" stroke="#b69254" stroke-width="1.1"/><path d="M-20 26 C115 -12 190 148 425 34" fill="none" stroke="#b69254" stroke-width="1.1"/><path d="M-20 31 C115 -12 190 150 425 39" fill="none" stroke="#b69254" stroke-width="1.1"/><path d="M-20 36 C115 -12 190 152 425 44" fill="none" stroke="#b69254" stroke-width="1.1"/><g transform="translate(97 34) rotate(-20) scale(0.74)" fill="#edd4bf"><circle transform="rotate(0)" cy="-27" r="21"/><circle transform="rotate(72)" cy="-27" r="21"/><circle transform="rotate(144)" cy="-27" r="21"/><circle transform="rotate(216)" cy="-27" r="21"/><circle transform="rotate(288)" cy="-27" r="21"/><circle r="16"/><g stroke="#b78d49" fill="#c29950" stroke-width="1.1"><g transform="rotate(0)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(36)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(72)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(108)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(144)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(180)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(216)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(252)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(288)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(324)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g></g></g><g transform="translate(144 73) rotate(0) scale(0.38)" fill="#c39353"><circle transform="rotate(0)" cy="-27" r="21"/><circle transform="rotate(72)" cy="-27" r="21"/><circle transform="rotate(144)" cy="-27" r="21"/><circle transform="rotate(216)" cy="-27" r="21"/><circle transform="rotate(288)" cy="-27" r="21"/><circle r="16"/><g stroke="#b78d49" fill="#c29950" stroke-width="1.1"><g transform="rotate(0)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(36)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(72)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(108)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(144)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(180)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(216)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(252)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(288)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(324)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g></g></g><g transform="translate(201 57) rotate(13) scale(1.12)" fill="#b1332e"><circle transform="rotate(0)" cy="-27" r="21"/><circle transform="rotate(72)" cy="-27" r="21"/><circle transform="rotate(144)" cy="-27" r="21"/><circle transform="rotate(216)" cy="-27" r="21"/><circle transform="rotate(288)" cy="-27" r="21"/><circle r="16"/><g stroke="#b78d49" fill="#c29950" stroke-width="1.1"><g transform="rotate(0)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(36)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(72)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(108)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(144)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(180)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(216)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(252)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(288)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(324)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g></g></g><g transform="translate(262 43) rotate(0) scale(0.49)" fill="#d37762"><circle transform="rotate(0)" cy="-27" r="21"/><circle transform="rotate(72)" cy="-27" r="21"/><circle transform="rotate(144)" cy="-27" r="21"/><circle transform="rotate(216)" cy="-27" r="21"/><circle transform="rotate(288)" cy="-27" r="21"/><circle r="16"/><g stroke="#b78d49" fill="#c29950" stroke-width="1.1"><g transform="rotate(0)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(36)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(72)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(108)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(144)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(180)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(216)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(252)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(288)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(324)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g></g></g><g transform="translate(307 71) rotate(-27) scale(0.65)" fill="#f0d9c9"><circle transform="rotate(0)" cy="-27" r="21"/><circle transform="rotate(72)" cy="-27" r="21"/><circle transform="rotate(144)" cy="-27" r="21"/><circle transform="rotate(216)" cy="-27" r="21"/><circle transform="rotate(288)" cy="-27" r="21"/><circle r="16"/><g stroke="#b78d49" fill="#c29950" stroke-width="1.1"><g transform="rotate(0)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(36)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(72)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(108)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(144)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(180)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(216)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(252)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(288)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g><g transform="rotate(324)"><path d="M0 0V-19"/><circle cy="-20" r="1.7"/></g></g></g></svg>
+<div class="names"></div><div class="title">今日の一枚を、ふたりへ</div>
+<div class="note">皆さまの目に映った今日の景色を<br>こちらからお送りいただけたら幸いです</div>
+<div class="qr"><span><b>写</b>ここにQR画像が入ります</span><img hidden alt="写真の送信先"></div>
+<div class="place"></div><div class="info">閲覧範囲　<span class="access"></span><br>受付期限　<span class="until"></span></div>
+<div class="privacy">写真とQRの転送・転載はご遠慮ください</div>
+</article></div><p id="summary" aria-live="polite"></p><p id="caption"></p></aside>
+<section><h1>花便り<span>結婚式の写真共有カード</span></h1>
+<p>上のボタンで架空例を入れ、名前や期限を変えてみてください。実際に配るときは、ご自身のアルバムのQR画像を選んでください。<br>閲覧設定と受付期限は共有先で設定します。<br>ここで入力した内容は外部に送信・保存されません。</p>
+<label>おふたりのお名前<input id="names" placeholder="例　葵　と　蓮" maxlength="18" autocomplete="off"></label>
+<label>共有先の表示名<input id="place" placeholder="例　ふたりの写真帖" maxlength="18" autocomplete="off"></label>
+<div class="row"><label>写真を見られる人<select id="access"><option value="">未設定</option><option>新郎新婦のみ</option><option>招待された方のみ</option><option>リンクを知る全員</option><option>一般公開</option></select></label>
+<label>写真の受付期限<input id="until" type="date" required></label>
+</div><label>主催者が用意したQR画像<input id="file" type="file" accept="image/png"></label>
+<small>正方形のPNG、128〜4096px、5MBまで。余白付きの黒地ではない鮮明な画像を推奨します。HTTPSの共有リンクを使ってください。端末内で確認します。送信先の正しさは別端末でご確認ください。</small>
+<p id="msg" role="status">見本の文字は入力すると置き換わります。</p>
+<label class="check"><input type="checkbox" id="checked"> 見本のQRを別端末で読み取り、送信先、閲覧範囲、受付期限を確認しました。</label>
+<button id="print" disabled>A4に4枚印刷する</button>
+<small>用紙はA4縦、倍率100%、ヘッダーとフッターなし。点線に沿って切り分け、配布前に試し刷りでも読み取りをご確認ください。</small>
+<button type="button" id="clear" style="background:transparent;color:#782b22;text-decoration:underline">閲覧範囲と期限をリセット</button></section></main><script>
+const get=id=>document.getElementById(id), card=document.querySelector('article');
+for(let i=0;i<3;i++)card.parentElement.append(card.cloneNode(true));
+let demo=false,url='',version=0;
+function render(){
+ const data={names:get('names').value.trim(),place:get('place').value.trim(),access:get('access').value,until:get('until').value.replaceAll('-','.')};
+ const sample={names:'葵　と　蓮',place:'ふたりの写真帖',access:'未設定',until:'未設定'};
+ for(const k in data)document.querySelectorAll('.'+k).forEach(el=>{el.textContent=data[k]||sample[k];el.classList.toggle('long',el.textContent.length>13)});
+ get('until').min=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const complete=(demo||!!url)&&Object.values(data).every(Boolean)&&get('until').checkValidity();
+ get('checked').disabled=!complete;const valid=complete&&get('checked').checked;
+ get('summary').innerText='閲覧範囲　'+(data.access||sample.access)+'\n受付期限　'+(data.until||sample.until);get('caption').textContent=demo?'架空例・配布不可':(complete?'仕上がり':'記入例を含む見本')+'　｜　90 × 130 mm';
+ document.body.classList.toggle('ready',valid);get('print').disabled=!valid;
+}
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());get('until').min=today.toISOString().slice(0,10);
+function reset(){get('checked').checked=false;render()}
+for(const id of ['names','place','access','until'])get(id).oninput=reset;
+get('clear').onclick=()=>{get('access').value=get('until').value='';reset()};
+get('checked').onchange=render;
+function show(){
+ document.querySelectorAll('.qr img').forEach(el=>{el.hidden=!url;el.previousElementSibling.hidden=!!url;if(url)el.src=url;else el.removeAttribute('src')});
+ reset();
+}
+// Look for three distinct corner finder patterns in upright QR exports.
+function markers(image){
+ const c=document.createElement('canvas'), n=c.width=c.height=Math.min(1024,image.width);
+ const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,n,n);ctx.drawImage(image,0,0,n,n);
+ const d=ctx.getImageData(0,0,n,n).data;
+ function dark(x,y){const i=4*(x+n*y);return d[i]+d[i+1]+d[i+2]<384}
+ function scan(x,y,dx,dy,hit){
+ let runs=[],last=false,k=0;
+ for(let j=0;j<=n;j++){
+ const v=j<n&&dark(x+j*dx,y+j*dy);
+ if(v!==last){
+ runs.push(k);if(runs.length>5)runs.shift();
+ if(!v&&runs.length===5){
+ const m=runs[2]/3;
+ if(m>=1&&runs.every((r,i)=>i===2||Math.abs(r-m)<=.55*m))hit(Math.floor(j-runs[4]-runs[3]-1.5*m),m);
+ }
+ last=v;k=0
+ }k++
+ }
+ }
+ const corners=new Set();
+ for(let y=0;y<n;y++)scan(0,y,1,0,(x,m)=>{
+ if(Math.min(x,n-x,y,n-y)<2*m||Math.abs(x-n/2)<n*.1||Math.abs(y-n/2)<n*.1)return;
+ scan(x,0,0,1,(cy,h)=>{if(Math.abs(cy-y)<=m&&Math.abs(h-m)<.5*m)corners.add((x>n/2)*2+(y>n/2))})
+ });
+ return corners.size>=3
+}
+async function inspect(image){
+ try{
+ if((await BarcodeDetector.getSupportedFormats()).includes('qr_code')){
+ const codes=await new BarcodeDetector({formats:['qr_code']}).detect(image);
+ if(codes.length!==1||!codes[0].rawValue)return null;
+ let dest;
+ try{dest=new URL(codes[0].rawValue)}catch{return 'invalid'}
+ if(dest.protocol!=='https:'||dest.username||dest.password)return 'invalid';
+ return 'QRの送信先は '+dest.hostname+' です。'
+ }
+ }catch{}
+ return markers(image)?'この環境はQRの自動読取に非対応です。形状のみ確認しました。リンクの種類と送信先は未確認です。':false
+}
+function mode(example){
+ demo=example;
+ document.querySelectorAll('.qr span').forEach(el=>el.innerHTML=example?'<b>見本</b>架空例・送信不可':'<b>写</b>ここにQR画像が入ります');
+ document.querySelector('.check').lastChild.textContent=example?' 架空例の印刷見本です。写真の送信や配布には使えません。':' 見本のQRを別端末で読み取り、送信先、閲覧範囲、受付期限を確認しました。';
+ get('print').textContent=example?'架空例をA4に4枚印刷する':'A4に4枚印刷する';
+}
+get('demo').onclick=()=>{
+ if((url||get('names').value||get('place').value||get('access').value||get('until').value)&&!confirm('入力中の内容を架空例に置き換えますか？'))return;
+ ++version;if(url)URL.revokeObjectURL(url);url='';get('file').value='';
+ mode(true);get('names').value='葵　と　蓮';get('place').value='春の写真帖（架空例）';get('access').value='招待された方のみ';get('until').value=(new Date().getFullYear()+1)+'-04-30';
+ get('msg').textContent='架空例です。QR画像を選ぶと実用のカードに切り替わります。印刷前にすべての項目をご確認ください。';
+ show();document.querySelector('aside').scrollIntoView()
+};
+get('file').onchange=async e=>{
+ mode(false);
+ const id=++version,file=e.target.files[0];
+ if(url)URL.revokeObjectURL(url);url='';show();
+ get('msg').textContent='画像を確認しています';
+ let next='';
+ try{
+  if(!file||file.type!=='image/png'||file.size>5242880)throw Error();
+  const h=new DataView(await file.slice(0,24).arrayBuffer());
+  if(h.getUint32(0)!==0x89504e47||h.getUint32(4)!==0x0d0a1a0a||h.getUint32(16)!==h.getUint32(20)||h.getUint32(16)<128||h.getUint32(16)>4096)throw Error();
+  next=URL.createObjectURL(file);const image=new Image();image.src=next;await image.decode();
+  if(id!==version)return;
+  if(image.naturalWidth!==image.naturalHeight)throw Error();
+  const result=await inspect(image);
+  if(id!==version)return;
+  if(result==='invalid'){get('msg').textContent='写真共有用のHTTPSリンクを含むQR画像を選んでください。';return}
+  if(!result){get('msg').textContent=(result===false?'QRの自動読取に非対応です。形状を確認できません。':'QRを1件だけ読み取れる画像が必要です。')+' 正面からの鮮明なQR画像を選んでください。';return}
+  url=next;next='';show();get('msg').textContent=result+'見本のQRを読み取ってください。';
+ }catch{if(id===version)get('msg').textContent='指定サイズの正方形PNGを未設定。'}
+ finally{if(next)URL.revokeObjectURL(next)}
+};
+window.addEventListener('beforeprint',render);get('print').onclick=()=>{render();if(!get('print').disabled)window.print()};
+reset();
+</script>
+<style>
+ #sb33{clear:both;display:block;position:relative;grid-column:1/-1;box-sizing:border-box;margin:42px auto 12px;max-width:760px;padding:22px 18px;background:#f6f5ef;color:#202b30;border-top:1px solid #78858a;text-align:left;font:15px/1.7 system-ui;letter-spacing:normal}
+ #sb33 a{display:inline-block;color:#0d5161;text-decoration:underline;text-underline-offset:4px;margin:6px 18px 6px 0;padding:5px 0;font-weight:600}#sb33 strong{color:#202b30;font:700 17px/1.65 system-ui}@media print{#sb33{display:none!important}}
+ </style><div id="sb33"><a href="./">← 6つの無料見本</a><br><strong>もし「婚礼カード印刷調整版 300円」があったら？</strong><br>未発売の仮価格です。注文や課金はありません。回答は任意です。リンク先でGitHubにログインし、Issueを作成するとアカウント名と回答が公開されます。個人情報は書かないでください。<br><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-C01-buy%5D+%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B&amp;body=%E5%A9%9A%E7%A4%BC%E3%82%AB%E3%83%BC%E3%83%89%E5%8D%B0%E5%88%B7%E8%AA%BF%E6%95%B4%E7%89%88+300%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">この価格で購入を検討する ↗</a><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-C01-free%5D+%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86&amp;body=%E5%A9%9A%E7%A4%BC%E3%82%AB%E3%83%BC%E3%83%89%E5%8D%B0%E5%88%B7%E8%AA%BF%E6%95%B4%E7%89%88+300%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">無料で十分 ↗</a></div></body>
+</html>

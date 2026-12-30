@@ -1,5 +1,7 @@
 # Snowball Tools | 暮らしと商いの無料ツール
 
+[6つの無料見本を試す｜値引き交渉・婚礼・返品・会議・外部画面・物語](https://mocchi-tam.github.io/snowball-tools/lab33/)　未発売の有料版について、任意でご意見を募集しています。
+
 ブラウザで開く、登録不要の4つの道具です。ネット接続なしで使うにはZIPを展開し、HTMLをブラウザで開きます。入力内容を送信する機能はありません。
 
 ## [棚に何個入る？ 幅10cmファイルボックス](https://mocchi-tam.github.io/snowball-tools/shelf.html)

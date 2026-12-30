@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮待ち郵便局｜海の底で、六時を待つ</title>
+<style>
+body{margin:0;color:#fff3dc;background:radial-gradient(ellipse at top,#245063,transparent 65%),#101c30;font:17px/1.85 "Yu Mincho",serif;min-height:100vh}
+main{max-width:36rem;margin:auto;padding:5vh 6vw}header,footer,small{font:14px/1.8 system-ui;color:#b9e1df}
+svg{width:100%;display:block;margin:1em 0}h1{font-size:clamp(26px,6vw,38px);margin:.25em 0;letter-spacing:.12em}h2{font-size:22px;color:#ffda98;margin:0}
+button{display:block;width:100%;border:1px solid #e7c994;color:inherit;border-radius:6px;padding:13px;margin:12px 0;background:#183346;font:inherit;cursor:pointer}button:hover,button:focus-visible{background:#ffda98;color:#142735}
+article{padding:1em 0;border-block:1px solid #ffffff42;margin:1em 0}article:focus{outline:none}strong{color:#ffda98}
+</style></head>
+<body><main><header>海の底で、六時を待つ　／　無料試遊<br>本編とは独立した架空例・約２分</header>
+<svg viewBox="0 0 540 90" aria-hidden="true"><circle cx="401" cy="43" r="34" fill="#ffda98"/><path fill="#153349" d="M0 54 Q85 32 180 56 T360 55 T540 51V90H0Z"/><g fill="none" stroke="#8bcacb"><path d="M0 69Q85 47 180 71T360 70T540 66M310 81h80m15 0h30"/><path stroke="#ffe3ad" d="M120 18l53 7-5 34-53-7zM120 18l23 23 30-16"/></g></svg>
+<h1>潮待ち郵便局</h1>
+<small>二人なら「配達人」と「灯台守」を一人ずつ。一人なら両方の台詞を読んで選んでください。</small>
+<article tabindex="-1" id="story"></article>
+<footer>完全版『海の底で、六時を待つ』<br>二人用・進行役不要　｜　未発売・仮価格 500円</footer></main>
+<script>
+(()=>{
+const box=document.getElementById('story')
+function scene(title,body,choices){
+box.replaceChildren()
+function add(tag,text){const el=document.createElement(tag);el.textContent=text;box.append(el);return el}
+add('h2',title);body.forEach(t=>add('p',t))
+choices.forEach(([label,act])=>add('button',label).onclick=act)
+box.focus({preventScroll:true})
+}
+function start(){scene('一枚だけの切手',[
+'霧の港。配達人は、遠くへ引っ越した子から灯台守に宛てた、声の手紙を預かっています。',
+'海の切手を貼れば、今夜だけ、あの子の声が聞けます。代わりに、灯台守が毎晩吹いてきた「おかえり」の口笛を海がもらいます。',
+'貼らなければ、手紙は夜明けに白紙に戻ります。',
+'配達人へ。灯台守に一言、理由を伝えてから選んでください。'
+],[['切手を貼ってもいいか聞く',ask],['口笛を残すよう勧める',keep]])}
+function ask(){scene('灯台守の返事',['配達人「もう一度、あの声を聞きたくない？」','灯台守へ。口笛を最後に一度だけ吹くなら、誰のため？　答えてから決めてください。'],[['「貼ってください」',send],['「やっぱり、返して」',()=>silent(true)]])}
+function keep(){scene('灯台守の返事',['配達人「帰ってきたとき、あの子が迷わないように」','灯台守へ。手紙には何が録音されていると思う？　想像を一言伝えてから決めてください。'],[['「そうだね。口笛を残すよ」',()=>silent(false)],['「それでも、聞きたい」',send]])}
+function send(){scene('夜明け　／　声',['「ねえ、やっと吹けたよ」','手紙の奥で、少しかすれた「おかえり」が鳴った。灯台守が同じように唇をすぼめても、もう息しか出ない。','灯台守は口笛の代わりに、灯りで返事をする。何回光らせる？　配達人はその数だけ卓を指で叩いて、幕。'],[['もう一度遊ぶ',start]])}
+function silent(refused){scene('夜明け　／　口笛',[refused?'配達人は切手をそっと剥離紙に戻した。':'配達人は切手を鞄にしまった。','白紙になった手紙を折って、小舟にする。灯台守の「おかえり」に合わせて、舟が波を越えていく。','配達人は「あの子に何て伝えよう？」と聞く。灯台守が一言答えたら、幕。'],[['もう一度遊ぶ',start]])}
+start()
+})()
+</script><style>
+ #sb33{clear:both;display:block;position:relative;grid-column:1/-1;box-sizing:border-box;margin:42px auto 12px;max-width:760px;padding:22px 18px;background:#f6f5ef;color:#202b30;border-top:1px solid #78858a;text-align:left;font:15px/1.7 system-ui;letter-spacing:normal}
+ #sb33 a{display:inline-block;color:#0d5161;text-decoration:underline;text-underline-offset:4px;margin:6px 18px 6px 0;padding:5px 0;font-weight:600}#sb33 strong{color:#202b30;font:700 17px/1.65 system-ui}@media print{#sb33{display:none!important}}
+ </style><div id="sb33"><a href="./">← 6つの無料見本</a><br><strong>もし「シナリオ完全版 500円」があったら？</strong><br>未発売の仮価格です。注文や課金はありません。回答は任意です。リンク先でGitHubにログインし、Issueを作成するとアカウント名と回答が公開されます。個人情報は書かないでください。<br><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-G01-buy%5D+%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B&amp;body=%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E5%AE%8C%E5%85%A8%E7%89%88+500%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">この価格で購入を検討する ↗</a><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-G01-free%5D+%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86&amp;body=%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E5%AE%8C%E5%85%A8%E7%89%88+500%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">無料で十分 ↗</a></div></body></html>

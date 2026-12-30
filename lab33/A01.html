@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>返品期限を14日から10日に短縮すると？｜返品規約の比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#152f34;font:16px/1.65 system-ui,sans-serif}main{max-width:796px;margin:auto;padding:clamp(16px,4vw,36px)}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-weight:700;font-size:14px;border-bottom:1px solid #afbbb9;padding-bottom:14px}header span{color:#04695d}h1{font-size:clamp(25px,5vw,38px);line-height:1.35;margin:26px 0 8px;letter-spacing:-.03em}p{margin:6px 0 14px}section{background:white;border:1px solid #d4dcd8;border-radius:18px;padding:clamp(14px,4vw,28px);margin:20px 0}label{font-weight:bold}output{font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#006c60;cursor:pointer;height:32px;margin:4px 0}#days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}button{min-width:0;background:#eff3f2;color:#193a3b;border:1px solid transparent;border-radius:9px;cursor:pointer;padding:10px 0;font:600 16px system-ui}button.changed{background:#ffe4c9;color:#863500}button[aria-pressed=true]{background:#143c40;color:white}button:hover{border-color:#143c40}:focus-visible{outline:3px solid #3064ce;outline-offset:2px}small{display:block;font-size:13px;color:#465e61;margin:7px 0 16px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}article{padding:14px;border-radius:12px;background:#e5f5ed;color:#075d4e}article.late{background:#fcebe2;color:#932f10}article b{display:block;font-size:clamp(20px,4vw,29px)}article span{font-size:14px}#why{margin:16px 0 0;font-weight:600}footer{border-top:1px solid #afbbb9;padding-top:15px;font-size:14px}footer span{font-weight:bold}h2{font-size:19px;margin:0} @media(max-width:420px){article{padding:10px}article span{font-size:12px}.cards{gap:6px}}
+</style></head>
+<body><main>
+<header>返品規約の比較<span>無料見本　／　架空例</span></header>
+<h1>返品期限を14日から10日に短縮すると？</h1>
+<p>返品受付AIの回答が変わるのは、配達から<strong>11〜14日後</strong>の4日間です。まずは10日後と11日後を押し比べてください。</p>
+<section aria-label="返品申請のシミュレーション">
+<div class="line"><label for="day">配達から申請まで</label><output id="value" for="day">11日後</output></div>
+<input id="day" type="range" min="0" max="21" value="11" step="1">
+<div id="days" aria-label="配達からの日数"></div>
+<small>ボタンは配達からの日数です。スライダーでは0〜21日後を試せます。</small>
+<div aria-live="polite" aria-atomic="true">
+<div class="cards"><article><span>旧規約 · 第1条</span><br>14日以内<b></b><span></span></article><article><span>新規約 · 第3条</span><br>10日以内<b></b><span></span></article></div>
+<p id="why"></p></div>
+<noscript>比較を操作するにはJavaScriptを有効にしてください。</noscript>
+</section>
+<h2>AIの回答を確かめるポイント</h2>
+<p>配達日を0日とし、期限当日まで受け付けます。新規約で11日後も「返品可」と答えたら、古い期限を参照していないか確認してください。判定が同じ日も、根拠は第3条に変わります。</p>
+<small>この見本は期限だけを比較します。開封・破損などの例外や、実際の店舗の返品条件は扱いません。</small>
+<footer><strong>更新支援版（未発売）</strong><span>仮価格　月額980円</span></footer>
+</main>
+<script>
+const day=document.querySelector('#day'),days=document.querySelector('#days');
+for(let i=9;i<=15;i++){
+ const b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label',i+'日後');
+ if(i>10&&i<=14)b.className='changed';
+ b.onclick=()=>{day.value=i;render()};days.append(b)
+}
+function render(){
+ const d=Number(day.value),label=d?d+'日後':'配達当日';
+ document.querySelector('#value').textContent=label;day.setAttribute('aria-valuetext',label);
+ for(const b of days.children)b.setAttribute('aria-pressed',Number(b.textContent)===d);
+ document.querySelectorAll('article').forEach((card,i)=>{
+ const left=[14,10][i]-d;
+ card.classList.toggle('late',left<0);
+ card.querySelector('b').textContent=left<0?'期限切れ':'返品可';
+ card.lastElementChild.textContent=left<0?(-left)+'日超過':left?'残り'+left+'日':'期限当日';
+ });
+ document.querySelector('#why').textContent=label+'は、'+(d<=10?'新旧ともに返品できます。':d<=14?'旧規約でのみ返品できます。':'新旧ともに期限切れです。');
+}
+day.oninput=render;render();
+</script><style>
+ #sb33{clear:both;display:block;position:relative;grid-column:1/-1;box-sizing:border-box;margin:42px auto 12px;max-width:760px;padding:22px 18px;background:#f6f5ef;color:#202b30;border-top:1px solid #78858a;text-align:left;font:15px/1.7 system-ui;letter-spacing:normal}
+ #sb33 a{display:inline-block;color:#0d5161;text-decoration:underline;text-underline-offset:4px;margin:6px 18px 6px 0;padding:5px 0;font-weight:600}#sb33 strong{color:#202b30;font:700 17px/1.65 system-ui}@media print{#sb33{display:none!important}}
+ </style><div id="sb33"><a href="./">← 6つの無料見本</a><br><strong>もし「返品規約の更新支援 月980円」があったら？</strong><br>未発売の仮価格です。注文や課金はありません。回答は任意です。リンク先でGitHubにログインし、Issueを作成するとアカウント名と回答が公開されます。個人情報は書かないでください。<br><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-A01-buy%5D+%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B&amp;body=%E8%BF%94%E5%93%81%E8%A6%8F%E7%B4%84%E3%81%AE%E6%9B%B4%E6%96%B0%E6%94%AF%E6%8F%B4+%E6%9C%88980%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E3%81%93%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A7%E8%B3%BC%E5%85%A5%E3%82%92%E6%A4%9C%E8%A8%8E%E3%81%99%E3%82%8B%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">この価格で購入を検討する ↗</a><a rel="noopener noreferrer" target="_blank" href="https://github.com/mocchi-tam/snowball-tools/issues/new?title=%5BLAB33-A01-free%5D+%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86&amp;body=%E8%BF%94%E5%93%81%E8%A6%8F%E7%B4%84%E3%81%AE%E6%9B%B4%E6%96%B0%E6%94%AF%E6%8F%B4+%E6%9C%88980%E5%86%86+%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8C%E7%84%A1%E6%96%99%E3%81%A7%E5%8D%81%E5%88%86%E3%80%8D%E3%82%92%E9%81%B8%E3%81%B3%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E4%BB%BB%E6%84%8F%E3%81%A7%E7%90%86%E7%94%B1%E3%82%92%E4%B8%80%E8%A8%80%E3%81%8A%E6%9B%B8%E3%81%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%82%84%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A5%AD%E5%8B%99%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E8%A8%98%E5%85%A5%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">無料で十分 ↗</a></div></body></html>
