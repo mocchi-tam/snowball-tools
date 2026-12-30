@@ -7,8 +7,8 @@
 #intro h2{font-size:clamp(18px,3vw,24px);letter-spacing:.02em;margin:4px 0}
 #reset{white-space:nowrap}
 @media(max-width:370px){h1{font-size:14px;gap:4px}#reset{font-size:12px}h1 svg{width:18px}}
-</style>
-<header><h1><svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path fill="#2054c2" d="M1 1h22v26l-4-3-4 3-3-3-4 3-4-3-3 3z"/><path stroke="white" stroke-width="2" d="M5 7h14M5 12h14M12 18h7"/></svg>まとめ買いの値引き計算</h1><button id=reset>見本に戻す</button></header>
+@media print{.jump33{display:none!important}}</style>
+<header><h1><svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path fill="#2054c2" d="M1 1h22v26l-4-3-4 3-3-3-4 3-4-3-3 3z"/><path stroke="white" stroke-width="2" d="M5 7h14M5 12h14M12 18h7"/></svg>まとめ買いの値引き計算</h1><button id=reset>見本に戻す</button></header><a class="jump33" href="#sb33" style="display:inline-block;margin:6px 0 12px;color:#105368;background:white;font:600 14px/1.7 system-ui;text-decoration:underline">仮価格と任意の回答欄へ ↓</a>
 <div id="intro"><strong>無料見本　／　架空例</strong>
 <h2>「2個まとめて、いくらまで値引きできますか？」</h2>
 <p>単価1,200円の商品を2個販売し、手取りを900円残す例です。まず「上限額を入力」を押すと、値引き額と手取りの変化を試せます。</p>
@@ -16,7 +16,7 @@
 <noscript>計算にはJavaScriptを有効にしてください。</noscript>
 <main><div><div id="warning" style="font-size:15px;line-height:1.6;background:#fff3d9;color:#68410a;padding:10px 13px;border-radius:8px;margin-bottom:10px"><strong id="state"></strong><div id="terms"></div></div><section aria-live=polite aria-atomic=true><div class=row>手取り<b id=profit></b></div><div id=note></div><div class=row><div id=caplabel>値引き上限</div><b id=cap></b></div></section>
 <div class=row><label for=x>注文全体の値引き額</label><button id=apply>上限額を入力</button></div>
-<div id=steps><button id=less aria-label="値引きを50円減らす">−</button><span><input id=x value=100 inputmode=numeric>円</span><button id=more aria-label="値引きを50円増やす">＋</button></div><em id=errx></em>
+<div id=steps><button id=less aria-label="値引きを50円減らす">−</button><span><input id=x value=250 inputmode=numeric>円</span><button id=more aria-label="値引きを50円増やす">＋</button></div><em id=errx></em>
 <div class=row><aside>± 50円ずつ調整</aside><strong id=total></strong></div>
 <div id="replyBox" style="margin:16px 0;border-left:3px solid #2858ce;padding-left:12px">
 <h2 id="decision"></h2><p id="reply" style="margin:6px 0;font-size:16px;overflow-wrap:anywhere"></p>
